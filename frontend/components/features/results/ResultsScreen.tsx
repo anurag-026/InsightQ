@@ -4,21 +4,21 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
+import { Badge } from "@/components/ui/Badge";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden";
-import { QuestionCard } from "@/components/features/results/QuestionCard";
-import { QuestionTabs } from "@/components/features/results/QuestionTabs";
+import { InterviewSectionPanel } from "@/components/features/results/InterviewSectionPanel";
+import { SectionNav } from "@/components/features/results/SectionNav";
+import { buildResultsSubtitle } from "@/lib/mock/questions";
 import {
-  buildResultsSubtitle,
-  getQuestionsForTab,
-  MOCK_QUESTIONS,
-} from "@/lib/mock/questions";
+  INTERVIEW_QUESTION_BANK,
+  TOTAL_QUESTION_COUNT,
+} from "@/lib/constants/interview-questions";
 import {
   readAnalysisSession,
   sessionFromSearchParams,
 } from "@/lib/session/analysis-session";
-import type { AnalysisSession, QuestionTabId } from "@/types/ui";
+import type { AnalysisSession } from "@/types/ui";
 
 interface ResultsScreenProps {
   analysisId: string;
@@ -26,7 +26,9 @@ interface ResultsScreenProps {
 
 export function ResultsScreen({ analysisId }: ResultsScreenProps) {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<QuestionTabId>("technical");
+  const [activeSectionId, setActiveSectionId] = useState(
+    INTERVIEW_QUESTION_BANK[0].id
+  );
 
   const session: AnalysisSession = useMemo(() => {
     const fromParams = sessionFromSearchParams(
@@ -40,27 +42,47 @@ export function ResultsScreen({ analysisId }: ResultsScreenProps) {
     if (stored) return stored;
 
     return {
-      company: "Google",
-      role: "Senior Frontend Engineer",
+      company: "Barclays",
+      role: "Backend Engineer",
       fileName: "resume.pdf",
     };
   }, [searchParams]);
 
-  const questions = getQuestionsForTab(activeTab, MOCK_QUESTIONS);
+  const activeSection =
+    INTERVIEW_QUESTION_BANK.find((s) => s.id === activeSectionId) ??
+    INTERVIEW_QUESTION_BANK[0];
+
   const subtitle = buildResultsSubtitle(session);
 
   return (
-    <section className="space-y-stack-lg animate-fade-in">
+    <section className="animate-fade-in space-y-stack-lg">
       <Card
         variant="outlined"
-        className="flex flex-col gap-stack-md animate-fade-in-up sm:flex-row sm:items-center sm:justify-between"
+        className="animate-fade-in-up flex flex-col gap-stack-md sm:flex-row sm:items-start sm:justify-between"
       >
-        <div>
+        <div className="space-y-stack-sm">
           <h1 className="font-headline-md text-headline-md text-on-surface">
-            Your Tailored Questions
+            Interview Question Bank
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant">
             {subtitle}
+          </p>
+          <div className="flex flex-wrap gap-unit">
+            <Badge tone="primary">{TOTAL_QUESTION_COUNT} questions</Badge>
+            <Badge tone="neutral">
+              {INTERVIEW_QUESTION_BANK.length} sections
+            </Badge>
+            <Badge tone="warning">
+              <MaterialIcon name="star" className="text-[12px]" decorative />
+              Frequent
+            </Badge>
+            <Badge tone="danger">Trap</Badge>
+          </div>
+          <p className="max-w-2xl font-body-md text-body-md text-on-surface-variant">
+            Every question below is grounded in your resume. Sections 1–3 are
+            highest priority — prepare those first. Expand{" "}
+            <strong className="font-medium text-on-surface">Your Answer</strong>{" "}
+            on each card as you write responses.
           </p>
           {analysisId !== "demo" ? (
             <VisuallyHidden as="p">Analysis ID: {analysisId}</VisuallyHidden>
@@ -95,26 +117,19 @@ export function ResultsScreen({ analysisId }: ResultsScreenProps) {
         </div>
       </Card>
 
-      <QuestionTabs activeTab={activeTab} onTabChange={setActiveTab} />
+      <div className="grid gap-gutter lg:grid-cols-[minmax(240px,280px)_1fr]">
+        <SectionNav
+          activeSectionId={activeSectionId}
+          onSectionChange={setActiveSectionId}
+        />
 
-      <div
-        role="tabpanel"
-        id={`questions-panel-${activeTab}`}
-        aria-labelledby={`questions-tab-${activeTab}`}
-        className="space-y-stack-md"
-      >
-        {questions.length > 0 ? (
-          questions.map((q, i) => (
-            <QuestionCard key={q.id} question={q} index={i + 1} />
-          ))
-        ) : (
-          <EmptyState
-            icon="quiz"
-            title="No questions in this category yet"
-            description="We didn't generate any questions for this category. Try another tab or start a new analysis."
-            compact
-          />
-        )}
+        <div
+          role="region"
+          aria-label={`Section ${activeSection.number}: ${activeSection.title}`}
+          className="min-w-0"
+        >
+          <InterviewSectionPanel section={activeSection} />
+        </div>
       </div>
 
       <div className="flex justify-center pt-stack-md">
