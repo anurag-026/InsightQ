@@ -7,6 +7,7 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { getAnswerForQuestion } from "@/lib/constants/interview-answers";
 import type { BankQuestion } from "@/lib/constants/interview-questions";
 import { cn } from "@/lib/cn";
+import { AnswerMarkdown } from "@/components/features/results/AnswerMarkdown";
 
 interface InterviewQuestionCardProps {
   question: BankQuestion;
@@ -75,19 +76,13 @@ export function InterviewQuestionCard({
         {answerOpen ? (
           <div
             id={answerId}
-            className="animate-hint-reveal mt-unit rounded-lg border border-outline-variant bg-surface-container-lowest p-stack-md"
+            className="answer-panel animate-fade-in mt-unit rounded-lg border border-outline-variant bg-surface-container-lowest p-stack-md"
           >
             {answer ? (
-              <p className="whitespace-pre-wrap font-body-md text-body-md text-on-surface">
-                {answer}
-              </p>
+              <AnswerMarkdown content={answer} />
             ) : (
               <p className="font-body-md text-body-md italic text-on-surface-variant">
-                No answer prepared yet. Add one in{" "}
-                <code className="rounded bg-surface-container px-1 py-0.5 font-label-sm text-label-sm not-italic text-on-surface">
-                  lib/constants/interview-answers.ts
-                </code>{" "}
-                keyed to question {question.id}.
+                No answer available for this question yet.
               </p>
             )}
           </div>

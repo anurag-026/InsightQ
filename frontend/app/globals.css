@@ -309,7 +309,7 @@ html::-webkit-scrollbar {
   animation: shimmer 1.8s infinite ease-in-out;
 }
 
-/* Hint reveal: slide-down + fade for QuestionCard hint blocks */
+/* Hint reveal: slide-down + fade for short hint blocks (QuestionCard) */
 @keyframes hint-reveal {
   0% {
     opacity: 0;
@@ -326,6 +326,31 @@ html::-webkit-scrollbar {
 .animate-hint-reveal {
   animation: hint-reveal 0.25s ease-out both;
   overflow: hidden;
+}
+
+/* Long-form answer panels — scroll when content exceeds viewport */
+.answer-panel {
+  max-height: min(70vh, 48rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+.answer-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.answer-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.answer-panel::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: var(--radius-full);
+}
+
+.answer-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
 }
 
 /* Stagger helpers — apply to a child to delay its entry. */

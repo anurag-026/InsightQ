@@ -1,14 +1,12 @@
 /**
- * Prepared answers keyed by question ID (1–230).
- * Add entries here as you write your answers — the UI reads from this map.
- *
- * @example
- * export const INTERVIEW_ANSWERS: Partial<Record<number, string>> = {
- *   1: "I'm a CS grad who started in frontend at…",
- *   26: "Both transfers acquire locks in account-ID order…",
- * };
+ * Auto-generated from interview-answers.md — do not edit by hand.
+ * Regenerate: node scripts/generate-interview-answers.mjs
  */
-export const INTERVIEW_ANSWERS: Partial<Record<number, string>> = {};
+
+import answersData from "./interview-answers.json";
+
+export const INTERVIEW_ANSWERS: Partial<Record<number, string>> =
+  answersData as Partial<Record<number, string>>;
 
 export function getAnswerForQuestion(questionId: number): string | undefined {
   return INTERVIEW_ANSWERS[questionId];
