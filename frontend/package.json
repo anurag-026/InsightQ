@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run generate:content && next build",
+    "generate:content": "node scripts/parse-interview-prep.mjs && node scripts/parse-resume-tex.mjs",
     "start": "next start",
     "lint": "eslint"
   },

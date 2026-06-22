@@ -1,21 +1,9 @@
 import { z } from "zod";
 
-/**
- * Runtime-validated environment variables.
- *
- * - Server-only secrets must NOT be prefixed with NEXT_PUBLIC_.
- * - Anything intended to ship to the browser must use NEXT_PUBLIC_*.
- * - Validation runs at module import time; missing values fail fast
- *   instead of silently breaking pages at runtime.
- */
 const serverSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
-  BACKEND_API_URL: z
-    .string()
-    .url()
-    .default("http://localhost:8080"),
 });
 
 const clientSchema = z.object({
@@ -24,7 +12,6 @@ const clientSchema = z.object({
 
 const _server = serverSchema.safeParse({
   NODE_ENV: process.env.NODE_ENV,
-  BACKEND_API_URL: process.env.BACKEND_API_URL,
 });
 
 const _client = clientSchema.safeParse({

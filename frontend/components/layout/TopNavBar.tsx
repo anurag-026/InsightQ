@@ -1,39 +1,52 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { primaryNav, ctaRoute } from "@/config/navigation";
+import { primaryNav } from "@/config/navigation";
+import { cn } from "@/lib/cn";
 
 export function TopNavBar() {
+  const pathname = usePathname();
+
   return (
     <header
       role="banner"
-      className="bg-surface-container-lowest border-b border-outline-variant w-full sticky top-0 z-50"
+      className="sticky top-0 z-50 w-full border-b border-outline-variant bg-surface-container-lowest"
     >
-      <Container className="flex justify-between items-center h-16">
+      <Container className="flex h-16 items-center justify-between">
         <Logo />
 
         <nav
           aria-label="Primary"
-          className="hidden md:flex gap-gutter items-center"
+          className="hidden items-center gap-gutter sm:flex"
         >
-          {primaryNav.map((item) => (
-            <Link
-              key={item.href as string}
-              href={item.href as string}
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {primaryNav.map((item) => {
+            const active =
+              pathname === item.href ||
+              (item.href === "/study" && pathname.startsWith("/study"));
+            return (
+              <Link
+                key={item.href as string}
+                href={item.href as string}
+                className={cn(
+                  "font-label-md text-label-md transition-colors",
+                  active
+                    ? "text-primary-container font-medium"
+                    : "text-on-surface-variant hover:text-primary"
+                )}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-stack-sm">
           <ThemeToggle />
-          <Button href={ctaRoute} size="md">
-            Get Started
-          </Button>
         </div>
       </Container>
     </header>

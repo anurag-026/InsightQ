@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[left=0.55in,right=0.55in,top=0.4in,bottom=0.35in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{empty}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{2pt}\titlerule]
+\titlespacing{\section}{0pt}{4pt}{5pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{10.8pt}
+\setlist[itemize]{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt, leftmargin=14pt, itemsep=0pt}
+
+\begin{document}
+\vspace{-4pt}
+
+%====================
+% HEADER
+%====================
+
+\begin{center}
+    {\LARGE \textbf{ANURAG MISHRA}} \\[1pt]
+    Core Java Developer --- CI/CD $|$ Integration $|$ Cloud \& DevOps \\[2pt]
+    +91 8090990186 \quad $|$ \quad
+    \href{mailto:anurag026mishra@gmail.com}{anurag026mishra@gmail.com}
+    \quad $|$ \quad
+    \href{https://linkedin.com/in/anurag3103/}{linkedin.com/in/anurag3103}
+    \quad $|$ \quad
+    \href{https://github.com/anurag-026}{github.com/anurag-026}
+\end{center}
+\vspace{-2pt}
+
+%====================
+% SUMMARY
+%====================
+
+\section*{Summary}
+Core Java developer building enterprise Spring Boot services, API integrations, and delivery automation for \textbf{Barclays banking systems} at TCS. Hands-on with build--test--deploy pipelines (GitLab CI/CD, Ansible), Kafka-based integration, Docker/Kubernetes containerization, Linux production troubleshooting, and ELK observability. Strong OOP, multithreading, and DSA fundamentals (Codeforces Specialist).
+
+%====================
+% SKILLS
+%====================
+
+\section*{Technical Skills}
+\textbf{Languages:} Java, SQL, Bash \\
+\textbf{Backend:} Spring Boot, Spring Security, Hibernate, REST APIs, Kafka, Redis \\
+\textbf{Databases:} PostgreSQL, MySQL \\
+\textbf{DevOps:} Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Linux, AWS, Git 
+
+
+%====================
+% EXPERIENCE
+%====================
+
+\section*{Experience}
+
+\textbf{Assistant Systems Engineer} \hfill Dec 2025 -- Present \\
+\textit{Tata Consultancy Services (TCS) --- Barclays Account}
+\begin{itemize}
+    \item Develop and maintain Core Java / Spring Boot services and REST APIs for Barclays banking applications on enterprise Linux.
+    \item Automate build--test--deploy pipelines with GitLab CI/CD and Ansible, including migrations and config management across dev, staging, and production.
+    \item Troubleshoot production deployment and runtime issues on Linux; coordinate with cross-functional teams to restore service stability.
+\end{itemize}
+
+\textbf{Software Engineer Intern} \hfill Dec 2024 -- Aug 2025 \\
+\textit{Neura Dynamics}
+\begin{itemize}
+    \item Drove end-to-end delivery of production features from requirements through release for cross-platform applications in a global team environment.
+    \item Designed and optimized Azure DevOps CI/CD pipelines, cutting deployment downtime from 2 hours to 15 minutes and improving release reliability.
+    \item Built automated testing workflows achieving 93\% test coverage, reducing regression defects and supporting faster, safer deployments.
+\end{itemize}
+
+%====================
+% PROJECTS
+%====================
+
+\section*{Projects}
+
+\textbf{NeoBank --- Core Banking Integration Platform} \hfill \href{https://github.com/anurag-026}{GitHub} \\
+\textit{Java 21, Spring Boot 3, PostgreSQL, Kafka, Redis, Docker, GitHub Actions, AWS, Prometheus, Grafana}
+\begin{itemize}
+    \item Built a production-style Core Java backend with 35+ REST endpoints for account lifecycle, KYC, fund transfers, loans, and beneficiary management; documented APIs with Swagger/OpenAPI for cross-team integration.
+    \item Integrated asynchronous services via Kafka for transaction notifications and immutable audit logging; implemented Redis caching to reduce p95 read latency $\sim$60\% (180ms $\rightarrow$ 70ms).
+    \item Automated build--test--deploy with GitHub Actions and Docker; deployed containerized services to AWS with Prometheus/Grafana monitoring for production-style observability.
+    \item Implemented ACID-compliant fund transfers with transactional locking and idempotency keys; achieved 85\%+ test coverage with JUnit 5, Mockito, and Testcontainers.
+\end{itemize}
+
+\textbf{Streamflix --- Distributed Video Streaming Platform} \hfill \href{https://github.com/anurag-026}{GitHub} \\
+\textit{Java 21, Spring Boot 3, Spring Cloud Gateway, Kafka, Redis, PostgreSQL, MinIO, Docker, Kubernetes}
+\begin{itemize}
+    \item Built 6 Spring Boot microservices and a React frontend for video upload, FFmpeg transcoding, and HLS playback behind Spring Cloud Gateway with JWT auth and rate limiting.
+    \item Clients upload directly to MinIO via presigned URLs; upload service tracks metadata only, keeping video bytes off API pods.
+    \item Kafka drives upload $\rightarrow$ transcode $\rightarrow$ notify flow; transactional outbox ensures events publish reliably after DB commits.
+    \item Redis pub/sub delivers real-time SSE notifications to clients across multiple notification service instances.
+\end{itemize}
+
+%====================
+% EDUCATION
+%====================
+
+\section*{Education}
+\textbf{B.Tech in Computer Science Engineering}, VIT Bhopal University \hfill 2021 -- 2025 \\
+CGPA: 8.65/10
+
+%====================
+% ACHIEVEMENTS
+%====================
+
+\section*{Achievements}
+\begin{itemize}
+    \item \textbf{Specialist} on Codeforces (peak rating 1500+); solved 400+ DSA problems on LeetCode and GeeksforGeeks.
+    \item Technical Lead, Android Club, VIT Bhopal University (Aug 2023 -- May 2024) --- mentored junior members on engineering practices and project delivery.
+\end{itemize}
+
+\end{document}

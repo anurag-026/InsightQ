@@ -8,17 +8,13 @@ export interface NavLink {
 
 /** Top navigation links shown in the global header. */
 export const primaryNav: ReadonlyArray<NavLink> = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/faq" },
+  { label: "Study", href: "/study" },
+  { label: "Resume", href: "/resume" },
 ];
 
 /** Footer links grouped for legal / support. */
 export const footerNav: ReadonlyArray<NavLink> = [
-  { label: "Terms", href: "/terms" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Contact", href: "/contact" },
-  { label: "Support", href: "/support" },
+  { label: "Question Bank", href: "/study/question-bank" },
+  { label: "BankStack", href: "/study/bankstack" },
+  { label: "Streamflix", href: "/study/streamflix" },
 ];
-
-/** Primary call-to-action route used by Get Started / Upload buttons. */
-export const ctaRoute = "/upload" as const;

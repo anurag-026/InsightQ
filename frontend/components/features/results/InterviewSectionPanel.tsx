@@ -1,4 +1,5 @@
-import { InterviewQuestionCard } from "@/components/features/results/InterviewQuestionCard";
+import { PrepQuestionRow } from "@/components/features/study/PrepQuestionRow";
+import { getAnswerForQuestion } from "@/lib/constants/interview-answers";
 import { CompanyCheatSheet } from "@/components/features/results/CompanyCheatSheet";
 import { Badge } from "@/components/ui/Badge";
 import {
@@ -56,9 +57,14 @@ export function InterviewSectionPanel({ section }: InterviewSectionPanelProps) {
               </h3>
               <div className="space-y-stack-md">
                 {subsection.questions.map((question, i) => (
-                  <InterviewQuestionCard
+                  <PrepQuestionRow
                     key={question.id}
-                    question={question}
+                    id={`legacy-${question.id}`}
+                    number={String(question.id)}
+                    title={question.text}
+                    answer={getAnswerForQuestion(question.id)}
+                    isFrequent={question.isFrequent}
+                    isTrap={question.isTrap}
                     index={i + 1}
                   />
                 ))}
@@ -71,9 +77,14 @@ export function InterviewSectionPanel({ section }: InterviewSectionPanelProps) {
       {section.questions.length > 0 ? (
         <div className="space-y-stack-md">
           {section.questions.map((question, i) => (
-            <InterviewQuestionCard
+            <PrepQuestionRow
               key={question.id}
-              question={question}
+              id={`legacy-${question.id}`}
+              number={String(question.id)}
+              title={question.text}
+              answer={getAnswerForQuestion(question.id)}
+              isFrequent={question.isFrequent}
+              isTrap={question.isTrap}
               index={i + 1}
             />
           ))}

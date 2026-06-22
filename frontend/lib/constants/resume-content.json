@@ -1,0 +1,97 @@
+{
+  "header": {
+    "name": "ANURAG MISHRA",
+    "title": "Core Java Developer – CI/CD | Integration | Cloud",
+    "phone": "+91 8090990186",
+    "email": "anurag026mishra@gmail.com",
+    "linkedin": "https://linkedin.com/in/anurag3103",
+    "github": "https://github.com/anurag-026"
+  },
+  "sections": [
+    {
+      "title": "Summary",
+      "type": "text",
+      "content": "Core Java developer building enterprise Spring Boot services, API integrations, and delivery automation for **Barclays banking systems** at TCS. Hands-on with build--test--deploy pipelines (GitLab CI/CD, Ansible), Kafka-based integration, Docker/Kubernetes containerization, Linux production troubleshooting, and ELK observability. Strong OOP, multithreading, and DSA fundamentals (Codeforces Specialist)."
+    },
+    {
+      "title": "Technical Skills",
+      "type": "skills",
+      "content": [
+        "**Languages:** Java, SQL, Bash",
+        "**Backend:** Spring Boot, Spring Security, Hibernate, REST APIs, Kafka, Redis",
+        "**Databases:** PostgreSQL, MySQL",
+        "**DevOps:** Docker, Kubernetes, GitLab CI/CD, GitHub Actions, Linux, AWS, Git"
+      ]
+    },
+    {
+      "title": "Experience",
+      "type": "experience",
+      "content": [
+        {
+          "role": "Assistant Systems Engineer",
+          "period": "Dec 2025 -- Present",
+          "company": "Tata Consultancy Services (TCS) – Barclays Account",
+          "bullets": [
+            "Develop and maintain Core Java / Spring Boot services and REST APIs for Barclays banking applications on enterprise Linux.",
+            "Automate build--test--deploy pipelines with GitLab CI/CD and Ansible, including migrations and config management across dev, staging, and production.",
+            "Troubleshoot production deployment and runtime issues on Linux; coordinate with cross-functional teams to restore service stability."
+          ]
+        },
+        {
+          "role": "Software Engineer Intern",
+          "period": "Dec 2024 -- Aug 2025",
+          "company": "Neura Dynamics",
+          "bullets": [
+            "Drove end-to-end delivery of production features from requirements through release for cross-platform applications in a global team environment.",
+            "Designed and optimized Azure DevOps CI/CD pipelines, cutting deployment downtime from 2 hours to 15 minutes and improving release reliability.",
+            "Built automated testing workflows achieving 93\\"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "type": "projects",
+      "content": [
+        {
+          "name": "NeoBank – Core Banking Integration Platform",
+          "link": "https://github.com/anurag-026",
+          "linkLabel": "GitHub",
+          "stack": "Java 21, Spring Boot 3, PostgreSQL, Kafka, Redis, Docker, GitHub Actions, AWS, Prometheus, Grafana",
+          "bullets": [
+            "Built a production-style Core Java backend with 35+ REST endpoints for account lifecycle, KYC, fund transfers, loans, and beneficiary management; documented APIs with Swagger/OpenAPI for cross-team integration.",
+            "Integrated asynchronous services via Kafka for transaction notifications and immutable audit logging; implemented Redis caching to reduce p95 read latency ~60\\",
+            "Automated build--test--deploy with GitHub Actions and Docker; deployed containerized services to AWS with Prometheus/Grafana monitoring for production-style observability.",
+            "Implemented ACID-compliant fund transfers with transactional locking and idempotency keys; achieved 85\\"
+          ]
+        },
+        {
+          "name": "Streamflix – Distributed Video Streaming Platform",
+          "link": "https://github.com/anurag-026",
+          "linkLabel": "GitHub",
+          "stack": "Java 21, Spring Boot 3, Spring Cloud Gateway, Kafka, Redis, PostgreSQL, MinIO, Docker, Kubernetes",
+          "bullets": [
+            "Built 6 Spring Boot microservices and a React frontend for video upload, FFmpeg transcoding, and HLS playback behind Spring Cloud Gateway with JWT auth and rate limiting.",
+            "Clients upload directly to MinIO via presigned URLs; upload service tracks metadata only, keeping video bytes off API pods.",
+            "Kafka drives upload → transcode → notify flow; transactional outbox ensures events publish reliably after DB commits.",
+            "Redis pub/sub delivers real-time SSE notifications to clients across multiple notification service instances."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "type": "education",
+      "content": "**B.Tech in Computer Science Engineering**, VIT Bhopal University 2021 -- 2025 CGPA: 8.65/10"
+    },
+    {
+      "title": "Achievements",
+      "type": "list",
+      "content": [
+        "**Specialist** on Codeforces (peak rating 1500+); solved 400+ DSA problems on LeetCode and GeeksforGeeks.",
+        "Technical Lead, Android Club, VIT Bhopal University (Aug 2023 -- May 2024) – mentored junior members on engineering practices and project delivery."
+      ]
+    }
+  ],
+  "generatedAt": "2026-06-22T20:36:46.022Z"
+}

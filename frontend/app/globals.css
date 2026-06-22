@@ -373,7 +373,37 @@ html::-webkit-scrollbar {
   animation-delay: 360ms;
 }
 
-/* Reduced motion support */
+/* Study / prep readable content — font scale via --prep-font-scale */
+.study-readable {
+  font-size: calc(1rem * var(--prep-font-scale, 1));
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.study-readable pre,
+.study-readable table {
+  max-width: 100%;
+}
+
+.study-content-area {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+@media print {
+  .study-sidebar,
+  .study-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-print {
+    max-width: 100%;
+    padding: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-subtle-pulse,
   .animate-fade-in-up,

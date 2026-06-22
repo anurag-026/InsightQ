@@ -147,7 +147,7 @@ export default function RootLayout({
 
           <main
             id="main-content"
-            className="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-margin-desktop"
+            className="flex-grow w-full py-margin-desktop"
           >
             {children}
           </main>

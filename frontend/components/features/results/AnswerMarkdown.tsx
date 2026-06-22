@@ -69,11 +69,29 @@ export function AnswerMarkdown({ content, className }: AnswerMarkdownProps) {
             </code>
           );
         },
-        pre: ({ children }) => (
-          <pre className="mb-stack-sm overflow-x-auto rounded-lg border border-outline-variant bg-surface-container p-stack-sm">
-            {children}
-          </pre>
-        ),
+        pre: ({ children, className: codeClass }) => {
+          const child = String(children ?? "");
+          const isMermaid =
+            codeClass?.includes("language-mermaid") ||
+            (typeof children === "string" && child.trim().startsWith("flowchart"));
+          if (isMermaid) {
+            return (
+              <div className="mb-stack-sm">
+                <p className="mb-unit font-label-sm text-label-sm text-on-surface-variant">
+                  Diagram (mermaid)
+                </p>
+                <pre className="overflow-x-auto rounded-lg border border-outline-variant bg-surface-container p-stack-sm font-mono text-[13px] leading-relaxed text-on-surface">
+                  {children}
+                </pre>
+              </div>
+            );
+          }
+          return (
+            <pre className="mb-stack-sm overflow-x-auto rounded-lg border border-outline-variant bg-surface-container p-stack-sm">
+              {children}
+            </pre>
+          );
+        },
         table: ({ children }) => (
           <div className="mb-stack-sm overflow-x-auto rounded-lg border border-outline-variant">
             <table className="w-full min-w-[480px] border-collapse text-left">
